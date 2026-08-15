@@ -1,5 +1,5 @@
 ## Intro
-ConfigAPI is a light-weight open-source library that provides developers an easy way to create, maintain and define Configs. 
+MDTConfig is a light-weight open-source library that provides developers an easy way to create, maintain and define Configs. 
 
 Plugin Developers can create hundreds of config settings without handling anything. Errors, missing keys and everything is handled by the API
 
