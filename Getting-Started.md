@@ -1,4 +1,4 @@
-After you have added the gradle/maven dependency from [README.md](https://github.com/MDT168/MDTConfig/blob/master/README.md), and depended on the API in your plugin yml file. Now, getting started with MDTConfig is pretty easy and straightforward. 
+After you have added MDTConfig as a dependency and declared it in your plugin's plugin.yml as described in the [README.md](https://github.com/MDT168/MDTConfig/blob/master/README.md), getting started with MDTConfig is pretty easy and straightforward.
 
 # Creating Config Manager
 - Start with creating a [ConfigManager](https://github.com/MDT168/MDTConfig/wiki/Core-Classes#configmanager) by passing it your plugin instance, and then registering it.
@@ -19,14 +19,14 @@ public class TestPlugin extends JavaPlugin {
 You can create the ConfigManager whatever way you like, but I usually prefer the way above.
 
 # Config Types
-Now you have to create a [ConfigType](https://github.com/MDT168/MDTConfig/wiki/Core-Classes#configtype). This is the file where your Config Settings created with this Config Type will live, it's like a simple file pointer for Config Settings
+Now you have to create a [ConfigType](https://github.com/MDT168/MDTConfig/wiki/Core-Classes#configtype). A ConfigType represents the configuration file where its associated ConfigSettings will be stored.
 ```java
 public static final ConfigType MAIN_CONFIG = new ConfigType("main_config.yml");
 ```
-You pass the extra path. Passing this ConfigType to config settings will make them live in `configs/main_config.yml` in your plugin data folder
+MDTConfig automatically places configuration files inside the configs directory. Therefore, "main_config.yml" becomes `configs/main_config.yml` inside your plugin's data folder.
 
 # Creating and Registering Config Settings
-Now you will start getting the actual config settings. The class for that is [ConfigSetting<T>](https://github.com/MDT168/MDTConfig/wiki/Core-Classes#configsetting).
+Now you can start creating your actual configuration settings. The class for this is [ConfigSetting<T>](https://github.com/MDT168/MDTConfig/wiki/Core-Classes#configsetting).
 **NOTE: ConfigSettings must be registered within a ConfigManager**
 ```java
 public static final ConfigSetting<Integer> EXTRA_XP_PER_ORB = MANAGER.register(
@@ -39,7 +39,7 @@ public static final ConfigSetting<Integer> EXTRA_XP_PER_ORB = MANAGER.register(
         )
 );
 ```
-The name of the config setting will be normalized to an appropriate yml key.
+The name of the ConfigSetting will be normalized to an appropriate yml key.
 
 The Config Setting above will generate this in `configs/main_config.yml`
 ```yml
@@ -48,4 +48,4 @@ The Config Setting above will generate this in `configs/main_config.yml`
 extra-xp-per-orb: 5
 ```
 
-There are bunch of Data Types and Config Settings you can use, they will be found in the next pages.
+There are a bunch of data types and configuration settings you can use. They are covered in the following pages.
