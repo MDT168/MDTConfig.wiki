@@ -57,10 +57,15 @@ Creates a new configuration setting with a custom sanitizer to clean or adjust l
 
 ### `register()`
 
+#### **IMPORTANT NOTE**
+Using `register()` will throw `NullPointerException` if `init(ConfigManager manager)` was not called.
+This method is mostly used if the config setting was unregistered through the [ConfigManager#unregister(T setting)](https://github.com/MDT168/MDTConfig/wiki/ConfigManager#registert-setting) and wanted to be registered back.
+So, init() must be called
+
 Registers this setting using its associated manager instance.
 
 * **Returns:** The registered setting instance.
-
+* **Throws:** `NullPointerException` if called before initialization.
 
 
 ### `init(ConfigManager manager)`
@@ -75,7 +80,7 @@ Initializes the setting with a manager, resolves its target file path, validates
 
 Gets the current value.
 
-* **Returns:** The active value of type `T`.
+* **Returns:** The active value from the config file of type `T`.
 
 
 * **Throws:** `ConfigSettingNotInitializedException` if called before initialization.
@@ -84,7 +89,7 @@ Gets the current value.
 
 ### `setValue(T value)`
 
-Updates the active value manually. Runs the sanitizer and modifier before saving the new value and updating its raw serialized state.
+Updates the active value manually. Runs the sanitizer and modifier before saving the new value and updating its raw serialized state that will be saved in the file.
 
 * **Parameters:** `value` - The new value to assign.
 
@@ -100,7 +105,7 @@ Gets the raw fallback default value assigned at creation.
 
 ### `getSerializedDefaultValue()`
 
-Gets the default value formatted into its YAML-ready string form.
+Gets the default value formatted into its YAML-ready form.
 
 * **Returns:** The serialized string representation of the default value, or `"None"` if null.
 
