@@ -3,6 +3,8 @@
 - [[Home]]
 - [[Getting Started]]
 
+
+## Classes
 ### ConfigManager
 
 - [Overview](ConfigManager)
