@@ -27,9 +27,9 @@ A flexible constructor if you want to specify a custom path or don't have the pl
 
 Registers a new `ConfigSetting` to this manager.
 
-* **Parameters:** `setting` – The configuration setting you want to register.
+* **Parameters:** `setting` - The configuration setting you want to register.
 * **Returns:** The registered setting instance.
-* **Note:** Automatically calls `init(this)` on the setting if it has not been added yet.
+* **Note:** Registering is crucial for ConfigSettings, so that they can get initialized.
 
 ### `unregisterConfigSetting(ConfigSetting<?> setting)`
 
