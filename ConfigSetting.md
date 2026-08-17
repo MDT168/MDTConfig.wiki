@@ -21,7 +21,7 @@ Creates a new configuration setting without a custom sanitizer function.
 * **`type`**: The ConfigDataType<T>` handling serialization and deserialization (e.g., Integer Data Type, Boolean).
 
 
-* **`defaultValue`**: The default fallback value. Cannot be `null`.
+* **`defaultValue`**: The default fallback value if the config value was missing or invalid. Cannot be `null`.
 
 
 * **`configType`**: The target file setup where this setting belongs.
