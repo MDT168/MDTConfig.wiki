@@ -1,7 +1,7 @@
 After you have added MDTConfig as a dependency and declared it in your plugin's plugin.yml as described in the [README.md](https://github.com/MDT168/MDTConfig/blob/master/README.md), getting started with MDTConfig is pretty easy and straightforward.
 
-# Creating Config Manager
-- Start with creating a [ConfigManager](https://github.com/MDT168/MDTConfig/wiki/Core-Classes#configmanager) by passing it your plugin instance, and then registering it.
+# [Creating Config Manager](https://github.com/MDT168/MDTConfig/wiki/ConfigManager#configmanagerplugin-plugin)
+- Start with creating a [ConfigManager](https://github.com/MDT168/MDTConfig/wiki/ConfigManager) by passing it your plugin instance, and then registering it.
 ```java
 public class TestPlugin extends JavaPlugin {
     private static ConfigManager MANAGER;
