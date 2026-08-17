@@ -8,13 +8,13 @@ The `ConfigManager` class handles registering, saving, loading, and managing con
 
 ### `ConfigManager(Plugin plugin)`
 
-The easiest way to initialize a manager inside a Bukkit or Spigot plugin.
+The easiest way to initialize a manager inside a plugin.
 
-* **`plugin`**: Your plugin instance. It automatically fetches the plugin data folder and logger.
+* **`plugin`**: Your plugin instance.
 
 ### `ConfigManager(Path dataFolder, Logger logger)`
 
-A flexible constructor for testing or non-Bukkit environments where you want to specify custom paths and loggers.
+A flexible constructor if you want to specify a custom path or don't have the plugin instance yet (Such as in the `Bootstrap`)
 
 * **`dataFolder`**: The folder path where config files will be saved and loaded.
 * **`logger`**: The logger instance used to report file errors.
